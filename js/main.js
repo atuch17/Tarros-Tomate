@@ -93,6 +93,7 @@
       e.preventDefault();
       var nombre = limpiar(formPedido.elements.nombre.value, 80);
       var direccion = limpiar(formPedido.elements.direccion.value, 200);
+      var nota = formPedido.elements.nota ? limpiar(formPedido.elements.nota.value, 160) : "";
       errorPedido.textContent = "";
       if (!lineas().length) { return; }
       if (!nombre || !direccion) {
@@ -105,7 +106,8 @@
         }).join("\n") +
         "\n\nTotal: " + eur.format(total()) +
         "\n\nNombre: " + nombre +
-        "\nDirección de entrega: " + direccion +
+        "\nDirección o lugar de entrega: " + direccion +
+        (nota ? "\nNota: " + nota : "") +
         "\n\n¡Gracias! 🍅";
       var url = enlaceWhatsApp(msg);
 
@@ -141,8 +143,21 @@
     });
   }
 
+  function iniciarCompartir() {
+    document.querySelectorAll("[data-compartir]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var datos = { title: "Los Tomates de Encarna", text: "Salsa de tomate casera de Encarna 🍅", url: location.href };
+        if (navigator.share) { navigator.share(datos).catch(function () {}); }
+        else if (navigator.clipboard) {
+          navigator.clipboard.writeText(location.href).then(function () { b.textContent = "Enlace copiado 🍅"; });
+        }
+      });
+    });
+  }
+
   function iniciarPagina() {
     hidratarConfig();
+    iniciarCompartir();
     iniciarComprar();
     iniciarContacto();
   }

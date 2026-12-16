@@ -10,5 +10,5 @@ window.TOMATES = {
   telefonoVisible: "+34 638 73 53 94",
 
   // Texto sobre como se paga (aparece en la pagina Comprar)
-  pago: "El pago se hace a la entrega, por Bizum o por transferencia. Encarna te confirmará el pedido por WhatsApp."
+  pago: "Sin gastos de envío. El pago se hace a la entrega, por Bizum o por transferencia. Encarna te confirmará el pedido por WhatsApp."
 };

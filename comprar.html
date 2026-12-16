@@ -16,7 +16,7 @@
   <meta property="og:title" content="Comprar salsa de tomate casera | Los Tomates de Encarna">
   <meta property="og:description" content="Compra salsa de tomate casera tradicional de Los Tomates de Encarna (Zamora): tarro suelto o packs de 3 y 6. Pedido por WhatsApp en un minuto.">
   <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPO/comprar.html">
-  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/img/tomate.jpg">
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/img/tomate.webp">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍅%3C/text%3E%3C/svg%3E">
@@ -42,7 +42,7 @@
 
     <main class="panel">
       <h1>Comprar</h1>
-      <p class="sub">Elige cuántos quieres, escribe tus datos y haz el pedido por WhatsApp. Nada más.</p>
+      <p class="sub">Elige cuántos quieres y haz el pedido por WhatsApp. Entrega a convenir, sin gastos de envío.</p>
 
       <section class="productos" aria-label="Formatos disponibles">
         <article class="prod" data-nombre="1 tarro" data-precio="5.50">
@@ -88,8 +88,10 @@
       <form class="form" id="pedido" hidden novalidate>
         <label class="solo-lectores" for="nombre">Nombre y apellidos</label>
         <input id="nombre" name="nombre" type="text" placeholder="Nombre y apellidos" autocomplete="name" maxlength="80" required>
-        <label class="solo-lectores" for="direccion">Dirección de entrega</label>
-        <input id="direccion" name="direccion" type="text" placeholder="Dirección de entrega" autocomplete="street-address" maxlength="200" required>
+        <label class="solo-lectores" for="direccion">Dirección o lugar de entrega</label>
+        <input id="direccion" name="direccion" type="text" placeholder="Dirección o lugar de entrega" autocomplete="street-address" maxlength="200" required>
+        <label class="solo-lectores" for="nota">Nota para Encarna (opcional)</label>
+        <input id="nota" name="nota" type="text" placeholder="Nota para Encarna (opcional): es un regalo, sin prisa…" maxlength="160">
         <p class="error" id="error-pedido" role="alert"></p>
         <button class="btn btn-whatsapp" type="submit">💬 Hacer pedido por WhatsApp</button>
         <p class="nota" data-pago></p>
@@ -97,7 +99,7 @@
       <div class="aviso" id="aviso-pedido" hidden role="status"></div>
     </main>
 
-    <footer class="footer">Hecho con amor por Encarna</footer>
+    <footer class="footer"><span class="footer-linea" aria-hidden="true"></span><span class="footer-firma">Hecho con amor por Encarna</span><span class="footer-linea" aria-hidden="true"></span></footer>
   </div>
 
   <script src="js/config.js"></script>

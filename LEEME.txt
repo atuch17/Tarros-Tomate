@@ -44,3 +44,11 @@ NAVEGACION SUAVE
   y la banda roja no se recargan. Cada seccion sigue teniendo su propia URL (para Google y
   para compartir). Si abres index.html con doble clic (file://) se usa la carga normal;
   con "py -m http.server 8000" o ya publicada en GitHub Pages funciona la navegacion suave.
+
+V5 (regalo para Encarna)
+- Foto del tarro corregida: etiqueta "Los Tomates de Encarna" y albahaca.
+- Titular nuevo y pie como firma, ya no parece un boton.
+- Movil: menu pegajoso tipo app, hero compacto, ventajas en filas.
+- Info sutil: entrega a convenir, sin gastos de envio, pago al entregar.
+- Campo opcional de nota en el pedido y boton para compartir.
+- Imagenes optimizadas en WebP (tomate.webp y abuela.webp).
