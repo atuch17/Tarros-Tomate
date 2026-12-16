@@ -145,11 +145,32 @@
 
   function iniciarCompartir() {
     document.querySelectorAll("[data-compartir]").forEach(function (b) {
+      if (b.dataset.compartirListo) return;   // no duplicar al navegar sin recargar
+      b.dataset.compartirListo = "1";
       b.addEventListener("click", function () {
+        var textoOriginal = b.textContent;
         var datos = { title: "Los Tomates de Encarna", text: "Salsa de tomate casera de Encarna 🍅", url: location.href };
-        if (navigator.share) { navigator.share(datos).catch(function () {}); }
-        else if (navigator.clipboard) {
-          navigator.clipboard.writeText(location.href).then(function () { b.textContent = "Enlace copiado 🍅"; });
+        function avisar(msg) {
+          b.textContent = msg;
+          setTimeout(function () { b.textContent = textoOriginal; }, 2500);
+        }
+        function copiar() {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(location.href)
+              .then(function () { avisar("Enlace copiado 🍅"); })
+              .catch(function () { window.prompt("Copia el enlace:", location.href); });
+          } else {
+            // Abriendo el archivo en local (file://) el navegador bloquea
+            // compartir y copiar: ensenamos el enlace para copiarlo a mano.
+            window.prompt("Copia el enlace:", location.href);
+          }
+        }
+        if (navigator.share && window.isSecureContext) {
+          navigator.share(datos).catch(function (e) {
+            if (e && e.name !== "AbortError") copiar();
+          });
+        } else {
+          copiar();
         }
       });
     });
