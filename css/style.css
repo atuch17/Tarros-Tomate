@@ -389,3 +389,81 @@ body .footer {
   .footer-firma { font-size: 17px; }
   .footer-linea { flex-basis: 44px; }
 }
+
+/* Aire entre la marca y el titular, sin <br> */
+h1.titulo { margin-top: 14px; } /* aire que pediste */
+@media (max-width: 900px) { h1.titulo { margin-top: 10px; } }
+
+/* ---------- Galería y reseñas (v6) ---------- */
+.galeria, .resenas {
+  margin-top: 10px; background: var(--crema-claro); border-radius: 14px;
+  box-shadow: var(--sombra); padding: 18px 24px; text-align: center;
+}
+.galeria h2, .resenas h2 { margin: 0 0 14px; font-size: 22px; }
+.galeria-tira { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.galeria figure { margin: 0; }
+.galeria img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px;
+  display: block; cursor: zoom-in; box-shadow: 0 4px 14px rgba(60,40,20,.18);
+}
+.galeria figcaption { font-family: var(--script); color: var(--rojo); font-size: 16px; margin-top: 7px; }
+.resenas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.resena { background: #fff; border: 1.5px solid var(--borde); border-radius: 14px; padding: 16px; text-align: left; }
+.resena p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; }
+.resena p::before { content: "“"; color: var(--rojo); font-size: 22px; }
+.resena p::after { content: "”"; color: var(--rojo); font-size: 22px; }
+.resena cite { font-style: normal; font-weight: 700; font-size: 13.5px; color: var(--texto-suave); }
+.resenas-vacio { color: var(--texto-suave); font-size: 15px; margin: 0 auto 16px; max-width: 44ch; }
+.resenas .btn-compartir { display: inline-block; text-decoration: none; }
+dialog.foto-grande { border: none; padding: 0; background: transparent; max-width: min(94vw, 1000px); }
+dialog.foto-grande::backdrop { background: rgba(30,18,10,.82); }
+dialog.foto-grande img { width: 100%; border-radius: 14px; display: block; }
+dialog.foto-grande button {
+  position: absolute; top: 10px; right: 10px; width: 42px; height: 42px;
+  border: none; border-radius: 50%; background: rgba(255,255,255,.92);
+  font-size: 20px; cursor: pointer; color: var(--rojo); font-weight: 700;
+}
+@media (max-width: 900px) {
+  .galeria, .resenas { padding: 16px 12px; border-radius: 18px; }
+  .galeria-tira {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    gap: 10px; padding-bottom: 6px; -webkit-overflow-scrolling: touch;
+  }
+  .galeria figure { flex: 0 0 82%; scroll-snap-align: center; }
+  .galeria figcaption { font-size: 15px; }
+  .resenas-lista { grid-template-columns: 1fr; }
+  .resenas .btn-compartir { display: block; text-align: center; padding: 13px 16px; }
+}
+
+/* ---------- V7: que ninguna foto se pise con otra ---------- */
+/* Los adornos de las esquinas solo en pantallas realmente anchas;
+   con zoom o en pantallas medianas desaparecen en vez de tapar contenido */
+@media (max-width: 1380px) { .decor { display: none !important; } }
+.hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.hero-foto, .hero-texto { min-width: 0; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; }
+.abuela {
+  height: auto; max-height: 165px; width: auto; max-width: min(78%, 340px);
+  object-fit: contain; margin-left: auto; margin-right: auto;
+}
+.galeria img, .tile img { max-width: 100%; }
+/* Al hacer zoom el ancho útil baja: pasamos a una columna antes,
+   para que la foto de Encarna nunca se monte sobre la del tarro */
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-foto { min-height: 0; height: clamp(180px, 34vw, 300px); max-height: none; }
+  .hero-texto { text-align: center; align-items: center; padding: 10px 22px 20px; }
+  .abuela { max-height: 140px; margin-top: 0; }
+  .btn { align-self: center; }
+  .descripcion { margin-left: auto; margin-right: auto; }
+  .tiles { grid-template-columns: 1fr; }
+  .galeria-tira { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .abuela { margin-top: -18px; max-height: 125px; }
+  .galeria-tira { display: flex; }
+}
+@media (max-width: 480px) {
+  .hero-foto { height: 175px; }
+  .abuela { max-height: 110px; margin-top: -14px; }
+}

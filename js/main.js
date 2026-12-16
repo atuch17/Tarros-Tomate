@@ -176,9 +176,57 @@
     });
   }
 
+
+  /* ---- GALERIA: tocar una foto la agranda ---- */
+  function iniciarGaleria() {
+    var fotos = document.querySelectorAll(".galeria img");
+    if (!fotos.length || !window.HTMLDialogElement) return;
+    var dlg = document.querySelector("dialog.foto-grande");
+    if (dlg) dlg.remove();
+    dlg = document.createElement("dialog");
+    dlg.className = "foto-grande";
+    dlg.innerHTML = '<button type="button" aria-label="Cerrar">✕</button><img alt="">';
+    document.body.appendChild(dlg);
+    var grande = dlg.querySelector("img");
+    fotos.forEach(function (img) {
+      img.addEventListener("click", function () {
+        grande.src = img.src; grande.alt = img.alt;
+        if (dlg.showModal) dlg.showModal();
+      });
+    });
+    dlg.addEventListener("click", function () { dlg.close(); });
+  }
+
+  /* ---- RESENAS: se pintan desde js/resenas.js ---- */
+  function iniciarResenas() {
+    var caja = document.getElementById("resenas-lista");
+    if (caja) {
+      var lista = window.RESENAS || [];
+      caja.textContent = "";
+      if (!lista.length) {
+        var p = crear("p", "resenas-vacio", "Todavía no hay reseñas aquí. Si ya has probado la salsa de Encarna, sé la primera persona en contarlo 🍅");
+        caja.appendChild(p);
+      } else {
+        lista.forEach(function (r) {
+          var art = crear("article", "resena");
+          art.appendChild(crear("p", "", r.texto || ""));
+          var quien = [r.nombre, r.pueblo].filter(Boolean).join(", ");
+          if (quien) art.appendChild(crear("cite", "", "— " + quien));
+          caja.appendChild(art);
+        });
+      }
+    }
+    document.querySelectorAll("[data-resena]").forEach(function (a) {
+      a.href = enlaceWhatsApp("Hola Encarna 👋 Quiero dejar una reseña de tu salsa: ");
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+
   function iniciarPagina() {
     hidratarConfig();
     iniciarCompartir();
+    iniciarGaleria();
+    iniciarResenas();
     iniciarComprar();
     iniciarContacto();
   }

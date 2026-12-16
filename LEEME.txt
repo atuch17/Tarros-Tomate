@@ -52,3 +52,17 @@ V5 (regalo para Encarna)
 - Info sutil: entrega a convenir, sin gastos de envio, pago al entregar.
 - Campo opcional de nota en el pedido y boton para compartir.
 - Imagenes optimizadas en WebP (tomate.webp y abuela.webp).
+
+V6
+- Galeria "Del huerto al tarro" con 4 fotos (huerta, olla, envasando, tarros).
+  En movil se desliza con el dedo; al tocar una foto se ve grande.
+  Para cambiarlas por fotos reales, sustituye img/huerta.webp etc. por las tuyas.
+- Seccion de resenas: las que lleguen por WhatsApp se anaden en js/resenas.js
+  (hay un ejemplo comentado). Sin resenas, la web invita a dejar la primera.
+
+V7
+- Fuera la seccion de resenas.
+- Foto de la huerta con sombrero de paja.
+- Contacto sin telefono visible: todo por WhatsApp.
+- Fotos sin solapes con zoom o pantallas medianas: adornos solo en
+  pantallas anchas y hero en una columna antes de que se pisen.
