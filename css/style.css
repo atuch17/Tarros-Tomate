@@ -2,7 +2,8 @@
    Los Tomates de Encarna - estilos
    ========================================================== */
 :root {
-  color-scheme: only light;   /* la web se ve siempre igual, aunque el movil use modo oscuro */
+  color-scheme: light only !important;   /* la web se ve siempre igual, aunque el movil use modo oscuro */
+  forced-color-adjust: none !important;
   --crema: #F3EAD9;
   --crema-claro: #FBF6EC;
   --rojo: #A63B25;
@@ -253,3 +254,44 @@ h1.titulo {
 .aparece { animation: aparecer .25s ease-out; }
 main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .aparece { animation: none; } }
+
+/* ---------- Bloqueo estricto de modo oscuro forzado por navegador o extensiones ---------- */
+:root, :host {
+  color-scheme: light only !important;
+  forced-color-adjust: none !important;
+}
+html, body {
+  background-color: #F3EAD9 !important;
+  color: #2B2118 !important;
+  forced-color-adjust: none !important;
+  -webkit-text-fill-color: currentColor;
+}
+.hero, .panel, .tile, .nav a, .prod, .qty, .qty button, .form input, .form textarea, .aviso {
+  forced-color-adjust: none !important;
+}
+.hero, .panel, .tile, .nav a {
+  background-color: #FBF6EC !important;
+  color: #2B2118 !important;
+}
+.nav a[aria-current="page"] {
+  background-color: #5F7F4A !important;
+  color: #FFFFFF !important;
+}
+.prod, .qty, .qty button, .form input, .form textarea {
+  background-color: #FFFFFF !important;
+  color: #2B2118 !important;
+}
+.btn, .footer {
+  background-color: #A63B25 !important;
+  color: #FFFFFF !important;
+}
+.footer {
+  color: #F3EAD9 !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root, html, body {
+    background-color: #F3EAD9 !important;
+    color: #2B2118 !important;
+    color-scheme: light only !important;
+  }
+}
